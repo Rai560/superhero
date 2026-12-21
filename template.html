@@ -196,6 +196,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--muted2);
 .vtab.on{color:var(--txt);background:var(--card);border-color:var(--line);border-bottom:1px solid var(--card)}
 .vtab[data-v="stones"].on{box-shadow:inset 0 3px 0 #a855f7}
 .vtab[data-v="movies"].on{box-shadow:inset 0 3px 0 var(--marvel)}
+.vtab[data-v="chars"].on{box-shadow:inset 0 3px 0 #3b82f6}
 @media(max-width:600px){.vtab{padding:9px 15px;font-size:13.5px}}
 
 /* ===== STONES INTRO ===== */
@@ -260,6 +261,40 @@ footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--muted2);
 @media(max-width:560px){.gems{grid-template-columns:repeat(2,1fr);gap:11px}
  .detail .top{flex-direction:column;text-align:center;gap:16px;padding:24px 20px 18px}
  .detail .top .gemwrap{--gs:96px}.rows{padding:0 20px 24px}.row{flex-direction:column;gap:5px}.row .k{flex:none}}
+
+/* ===== CHARACTER GALLERY ===== */
+.charfilter{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;padding:8px 0 2px}
+.cf-btn{font-family:var(--cond);font-size:13px;letter-spacing:.5px;padding:7px 16px;border-radius:999px;cursor:pointer;
+ background:var(--card);border:1px solid var(--line);color:var(--muted);transition:.2s}
+.cf-btn:hover{color:var(--txt)}
+.cf-btn.on{background:var(--c);color:#fff;border-color:transparent;box-shadow:0 8px 22px -10px var(--c)}
+.chargrid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;padding:24px 0 6px}
+.char-card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:.22s;position:relative}
+.char-card::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--cc);opacity:.5;transition:.22s;z-index:3}
+.char-card:hover{transform:translateY(-5px);border-color:var(--cc)}
+.char-card.sel{border-color:var(--cc);box-shadow:0 0 0 1px var(--cc),0 14px 36px -14px var(--cc)}
+.char-card.sel::after{opacity:1;height:4px}
+.portrait{position:relative;aspect-ratio:3/4;overflow:hidden;
+ background:linear-gradient(160deg,color-mix(in srgb,var(--cc) 42%,#191c23),#111318)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.portrait .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--disp);
+ font-size:clamp(34px,6vw,58px);color:color-mix(in srgb,var(--cc) 72%,#fff);opacity:.92;text-shadow:0 3px 16px rgba(0,0,0,.55)}
+.portrait::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(0,0,0,.55));pointer-events:none}
+.emblem-chip{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+ font-size:15px;line-height:1;background:rgba(9,11,15,.74);border:1.5px solid var(--cc);box-shadow:0 0 12px -2px var(--cc);z-index:2}
+.role-pill{position:absolute;left:8px;bottom:8px;font-family:var(--cond);font-size:10.5px;letter-spacing:1px;padding:2px 9px;border-radius:999px;color:#fff;z-index:2}
+.char-card .ccap{padding:10px 8px 13px;text-align:center}
+.char-card .ccap .zh{font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.5px}
+.char-card .ccap .en{font-family:var(--cond);font-size:10px;color:var(--muted2);letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+.char-card.sel .carrow{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%) rotate(45deg);width:16px;height:16px;background:var(--card2);border-right:1px solid var(--cc);border-bottom:1px solid var(--cc);z-index:5}
+.detail .cportrait{flex:0 0 132px;width:132px;aspect-ratio:3/4;border-radius:12px;overflow:hidden;position:relative;z-index:1;
+ background:linear-gradient(160deg,color-mix(in srgb,var(--dc) 42%,#191c23),#111318);border:1px solid color-mix(in srgb,var(--dc) 50%,var(--line))}
+.detail .cportrait img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.detail .cportrait .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-size:52px;color:color-mix(in srgb,var(--dc) 72%,#fff);opacity:.92}
+.detail .htxt .role-pill{position:static;display:inline-block;margin-top:10px}
+@media(max-width:820px){.chargrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.chargrid{grid-template-columns:repeat(2,1fr);gap:11px}
+ .detail .cportrait{flex:0 0 110px;width:110px}}
 </style>
 </head>
 <body>
@@ -278,6 +313,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--muted2);
 <div class="viewtabs"><div class="wrap"><div class="tabs">
  <button class="vtab on" data-v="movies">🎬 观影地图</button>
  <button class="vtab" data-v="stones">💎 无限宝石图鉴</button>
+ <button class="vtab" data-v="chars">🦸 人物图鉴</button>
 </div></div></div>
 
 <div id="viewMovies">
@@ -308,6 +344,20 @@ footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--muted2);
   </div>
   <div class="gems" id="gems"></div>
   <div class="detail" id="detail"></div>
+ </div>
+</div>
+
+<div id="viewChars" hidden>
+ <div class="wrap">
+  <div class="stones-intro">
+   <div class="eyebrow">MCU · Character Gallery</div>
+   <h2>人物图鉴</h2>
+   <p>漫威电影宇宙的核心角色——有并肩作战的英雄，有游走正邪之间的灰色人物，也有翻云覆雨的大反派。<b>选一位查看演员、简介与代表作。</b></p>
+   <div class="note" style="margin-top:14px">第一期收录 MCU 15 位核心人物 · 真人头像陆续补齐中(当前为占位首字母) · 资料基于电影宇宙正史</div>
+  </div>
+  <div class="charfilter" id="charFilter"></div>
+  <div class="chargrid" id="chars"></div>
+  <div class="detail" id="charDetail"></div>
  </div>
 </div>
 
@@ -439,6 +489,7 @@ document.querySelectorAll(".vtab").forEach(b=>b.onclick=()=>{
  const v=b.dataset.v;
  document.getElementById("viewMovies").hidden=(v!=="movies");
  document.getElementById("viewStones").hidden=(v!=="stones");
+ document.getElementById("viewChars").hidden=(v!=="chars");
  window.scrollTo({top:0,behavior:"smooth"});
 });
 
@@ -512,6 +563,62 @@ function selectStone(i){
 }
 document.getElementById("gems").addEventListener("click",e=>{const c=e.target.closest(".gem-card");if(c)selectStone(+c.dataset.i);});
 selectStone(0);
+
+// ===== CHARACTERS =====
+const CHARS=PAYLOAD.characters||[];
+const CHARMETA=PAYLOAD.charMeta||{};
+const PORTRAITS=PAYLOAD.portraits||{};
+const titleMap={};(titles||[]).forEach(d=>titleMap[d.id]=d.title_zh);
+function initial(en){return ((en||"?").trim()[0]||"?").toUpperCase();}
+function portraitInner(c){
+ const url=PORTRAITS[c.id];
+ if(url) return `<img src="${esc(url)}" alt="${esc(c.zh)}" loading="lazy">`;
+ return `<div class="ph">${esc(initial(c.en))}</div>`;
+}
+function rolePill(c){const m=CHARMETA[c.role]||{};return `<span class="role-pill" style="background:${m.color}">${m.label||""}</span>`;}
+function charCardHTML(c,i){
+ return `<div class="char-card" style="--cc:${c.color}" data-i="${i}">
+   <div class="portrait">${portraitInner(c)}${c.emblem?`<span class="emblem-chip">${c.emblem}</span>`:""}${rolePill(c)}</div>
+   <div class="ccap"><div class="zh">${esc(c.zh)}</div><div class="en">${esc(c.en)}</div></div>
+   <div class="carrow"></div></div>`;
+}
+const charsEl=document.getElementById("chars");
+function renderChars(role){
+ charsEl.innerHTML=CHARS.map((c,i)=>[c,i]).filter(([c])=>role==="all"||c.role===role)
+   .map(([c,i])=>charCardHTML(c,i)).join("");
+}
+const cfEl=document.getElementById("charFilter");
+const cfDefs=[{k:"all",label:"全部",color:"#6b7180"},{k:"hero",...CHARMETA.hero},{k:"anti",...CHARMETA.anti},{k:"villain",...CHARMETA.villain}];
+cfEl.innerHTML=cfDefs.map((d,i)=>`<button class="cf-btn${i===0?" on":""}" data-k="${d.k}" style="--c:${d.color}">${d.label}</button>`).join("");
+const charDetail=document.getElementById("charDetail");
+let charCur=-1;
+function selectChar(i){
+ const c=CHARS[i];if(!c)return;
+ document.querySelectorAll(".char-card").forEach(el=>el.classList.toggle("sel",+el.dataset.i===i));
+ charDetail.style.setProperty("--dc",c.color);
+ const m=CHARMETA[c.role]||{};
+ const films=(c.films||[]).map(id=>titleMap[id]).filter(Boolean);
+ const draw=()=>{
+  charDetail.innerHTML=`<div class="top">
+     <div class="cportrait">${portraitInner(c)}${c.emblem?`<span class="emblem-chip">${c.emblem}</span>`:""}</div>
+     <div class="htxt"><div class="zh">${esc(c.zh)}</div><div class="en">${esc(c.en)}</div>
+      <div class="container">🎭 ${esc(c.actor)}</div>
+      <span class="role-pill" style="background:${m.color}">${m.label||""}</span></div></div>
+    <div class="rows">
+     <div class="row"><div class="k">别名</div><div class="v">${esc(c.aliases)}</div></div>
+     <div class="row"><div class="k">简介</div><div class="v">${esc(c.bio)}</div></div>
+     <div class="row"><div class="k">代表作</div><div class="v"><div class="films">${films.map(f=>`<span class="film">${esc(f)}</span>`).join("")}</div></div></div>
+    </div>`;
+  void charDetail.offsetWidth;charDetail.classList.add("show");
+ };
+ if(charCur===-1){draw();}else{charDetail.classList.remove("show");setTimeout(draw,180);}
+ charCur=i;
+}
+cfEl.addEventListener("click",e=>{const b=e.target.closest(".cf-btn");if(!b)return;
+ [...cfEl.children].forEach(x=>x.classList.toggle("on",x===b));
+ renderChars(b.dataset.k);charCur=-1;charDetail.classList.remove("show");});
+charsEl.addEventListener("click",e=>{const el=e.target.closest(".char-card");if(el)selectChar(+el.dataset.i);});
+renderChars("all");selectChar(0);
 </script>
 </body>
 </html>
