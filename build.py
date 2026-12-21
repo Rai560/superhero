@@ -380,6 +380,84 @@ UNIVERSE_META = {
 ALL_GLOSS = "本页按四个宇宙归类：MCU 漫威电影宇宙、DCEU DC 老宇宙、DCU DC 新宇宙、独立 Elseworlds。点上方任一标签可看该宇宙的全称与说明。"
 TYPE_META = {"film":"电影","series":"剧集","special":"特别篇"}
 
+# ============ 人物图鉴 (Character Gallery) ============
+# role: hero=英雄 / anti=亦正亦邪 / villain=反派
+# emblem: 角色标志性徽章符号(有则显示, 无则留空), 在卡片头像右上角以该角色主色底的小圆章呈现
+# films: 代表作品 id(对应上方 DATA 的影片 id), 详情里会渲染成可读中文片名
+def C(id, zh, en, actor, universe, role, color, emblem, aliases, films, bio):
+    return dict(id=id, zh=zh, en=en, actor=actor, universe=universe, role=role,
+                color=color, emblem=emblem, aliases=aliases, films=films, bio=bio)
+
+CHAR_META = {
+ "hero":   {"label":"英雄",    "color":"#3b82f6"},
+ "anti":   {"label":"亦正亦邪","color":"#a855f7"},
+ "villain":{"label":"反派",    "color":"#e5484d"},
+}
+
+CHARACTERS = [
+ C("iron-man","钢铁侠","Iron Man","小罗伯特·唐尼 Robert Downey Jr.","mcu","hero","#e8923b","◉",
+   "托尼·斯塔克 Tony Stark",
+   ["mcu-iron-man","mcu-avengers","mcu-cap-civil-war","mcu-infinity-war","mcu-endgame"],
+   "天才发明家、亿万富豪、军火公司继承人。被绑架后在山洞里造出动力战甲逃生,从此以钢铁侠身份守护世界,是整个漫威宇宙的开端与无限传奇的灵魂。终局之战中他打出无限响指击败灭霸,付出了生命。"),
+ C("captain-america","美国队长","Captain America","克里斯·埃文斯 Chris Evans","mcu","hero","#2f5fe0","🛡",
+   "史蒂夫·罗杰斯 Steve Rogers",
+   ["mcu-cap-first-avenger","mcu-avengers","mcu-cap-winter-soldier","mcu-cap-civil-war","mcu-endgame"],
+   "二战时期接受超级士兵血清的瘦弱青年,成为美国队长。道德感极强、坚守原则,是复仇者的精神领袖。终局之战后他把盾牌传给猎鹰,自己回到过去与挚爱共度余生。"),
+ C("thor","雷神","Thor","克里斯·海姆斯沃斯 Chris Hemsworth","mcu","hero","#4aa3df","🔨",
+   "索尔·奥丁森 Thor Odinson",
+   ["mcu-thor","mcu-avengers","mcu-thor-ragnarok","mcu-infinity-war","mcu-endgame","mcu-thor-love-thunder"],
+   "阿斯加德神域的雷霆之神,手持雷神之锤姆乔尔尼尔。从傲慢的王子成长为守护九界的英雄,经历失去家园与至亲,是复仇者中力量最强的成员之一。"),
+ C("hulk","绿巨人","Hulk","马克·鲁法洛 Mark Ruffalo","mcu","hero","#2ecc71","",
+   "布鲁斯·班纳 Bruce Banner(2008 年版由爱德华·诺顿饰演)",
+   ["mcu-incredible-hulk","mcu-avengers","mcu-thor-ragnarok","mcu-infinity-war","mcu-endgame"],
+   "天才科学家班纳博士在伽马射线实验中意外失控,愤怒时会变身力大无穷的绿色巨人。后期学会与浩克人格融合,并用自己的身体承受无限宝石的力量,让消失的人重新复活。"),
+ C("black-widow","黑寡妇","Black Widow","斯嘉丽·约翰逊 Scarlett Johansson","mcu","hero","#b5302f","",
+   "娜塔莎·罗曼诺夫 Natasha Romanoff",
+   ["mcu-iron-man-2","mcu-avengers","mcu-cap-winter-soldier","mcu-infinity-war","mcu-black-widow"],
+   "前苏联特工、神盾局顶尖间谍,复仇者创始成员,身手与情报能力顶尖。终局之战中她在沃米尔星献祭自己,换取灵魂宝石,让鹰眼完成任务。"),
+ C("doctor-strange","奇异博士","Doctor Strange","本尼迪克特·康伯巴奇 Benedict Cumberbatch","mcu","hero","#1aa06a","🌀",
+   "斯蒂芬·斯特兰奇 Stephen Strange",
+   ["mcu-doctor-strange","mcu-infinity-war","mcu-endgame","mcu-spiderman-nwh","mcu-doctor-strange-2"],
+   "傲慢的天才外科医生在车祸中毁掉双手,远赴卡玛泰姬拜师学习神秘魔法,成为至尊魔法师。守护时间宝石,是多元宇宙传奇的关键人物。"),
+ C("spider-man","蜘蛛侠","Spider-Man","汤姆·赫兰德 Tom Holland","mcu","hero","#d62828","🕷️",
+   "彼得·帕克 Peter Parker",
+   ["mcu-cap-civil-war","mcu-spiderman-homecoming","mcu-infinity-war","mcu-spiderman-nwh","mcu-spiderman-bnd"],
+   "被放射性蜘蛛咬伤获得超能力的纽约高中生,由钢铁侠发掘加入复仇者,背负着\"能力越大责任越大\"的信念。英雄无归之后,全世界遗忘了他的身份,他独自重新开始。"),
+ C("black-panther","黑豹","Black Panther","查德维克·博斯曼 Chadwick Boseman","mcu","hero","#6d28d9","🐾",
+   "特查拉 T'Challa",
+   ["mcu-cap-civil-war","mcu-black-panther","mcu-infinity-war","mcu-endgame"],
+   "科技最发达的隐秘国度瓦坎达的国王,继承黑豹战衣与心形草药之力,沉稳睿智,带领瓦坎达走向世界。(演员查德维克·博斯曼于 2020 年病逝,角色在《黑豹2》中致敬告别。)"),
+ C("captain-marvel","惊奇队长","Captain Marvel","布丽·拉尔森 Brie Larson","mcu","hero","#e8b923","⭐",
+   "卡罗尔·丹弗斯 Carol Danvers",
+   ["mcu-captain-marvel","mcu-endgame","mcu-the-marvels"],
+   "前空军飞行员意外获得宇宙级能量,能飞行、释放光子能量、穿越星系,是漫威宇宙的战力天花板之一。常年在宇宙各处作战,危难时回地球驰援。"),
+ C("loki","洛基","Loki","汤姆·希德勒斯顿 Tom Hiddleston","mcu","anti","#2e8b57","",
+   "洛基·劳菲森 Loki",
+   ["mcu-thor","mcu-avengers","mcu-thor-ragnarok","mcu-infinity-war","mcu-loki-s1","mcu-loki-s2"],
+   "索尔的养弟、恶作剧之神,善用幻术与谎言,亦正亦邪、反复横跳。从入侵地球的反派逐渐走向自我救赎,在自己的剧集里最终成为守护整个多元宇宙时间线的\"至尊存在\"。"),
+ C("scarlet-witch","绯红女巫","Scarlet Witch","伊丽莎白·奥尔森 Elizabeth Olsen","mcu","anti","#c0143c","",
+   "旺达·马克西莫夫 Wanda Maximoff",
+   ["mcu-avengers-ultron","mcu-cap-civil-war","mcu-infinity-war","mcu-wandavision","mcu-doctor-strange-2"],
+   "实验中接触心灵宝石觉醒混沌魔法,是宇宙中最强大的魔法师之一。失去爱人幻视后悲痛欲裂,在《奇异博士2》中因堕落之书而黑化,成为令人唏嘘的反派。"),
+ C("star-lord","星爵","Star-Lord","克里斯·帕拉特 Chris Pratt","mcu","hero","#d4621a","",
+   "彼得·奎尔 Peter Quill",
+   ["mcu-gotg","mcu-gotg-2","mcu-infinity-war","mcu-endgame","mcu-gotg-3"],
+   "幼年被外星人掳走的地球男孩,长大后成为银河护卫队的队长。爱听复古摇滚、吊儿郎当却重情重义。无限战争中因一时冲动,打乱了从灭霸手中摘下手套的计划。"),
+ C("thanos","灭霸","Thanos","乔什·布洛林 Josh Brolin","mcu","villain","#7c4dbf","🧤",
+   "疯狂泰坦 The Mad Titan",
+   ["mcu-gotg","mcu-avengers-ultron","mcu-infinity-war","mcu-endgame"],
+   "泰坦星的幸存者,坚信消灭一半生命才能拯救宇宙于资源枯竭。集齐六颗无限宝石打出响指,抹去宇宙一半生灵,是无限传奇的终极大反派。"),
+ C("doom","末日博士","Doctor Doom","小罗伯特·唐尼 Robert Downey Jr.","mcu","villain","#2f7d4f","",
+   "维克多·冯·杜姆 Victor von Doom",
+   ["mcu-avengers-doomsday","mcu-avengers-secret-wars"],
+   "多元宇宙传奇的新反派,由小罗伯特·唐尼在卸下钢铁侠之后\"换脸\"回归出演。身披绿袍铁甲、兼具天才智慧与魔法,统治拉特维尼亚。《复仇者联盟5》里他把三个宇宙推向碰撞。"),
+ C("mr-fantastic","神奇先生","Mister Fantastic","佩德罗·帕斯卡 Pedro Pascal","mcu","hero","#2f6fdb","4",
+   "里德·理查兹 Reed Richards",
+   ["mcu-fantastic-four","mcu-avengers-doomsday","mcu-avengers-secret-wars"],
+   "神奇四侠的领袖,宇宙射线让他的身体能够任意伸展。顶级科学家、冷静的战略家。随《神奇四侠:初露锋芒》正式加入漫威宇宙,直通《复仇者联盟5》。"),
+]
+
+
 def enrich():
     """合并 OMDb 缓存(海报+评分); 无缓存则字段为空。"""
     cache_path = os.path.join(HERE, "data", "omdb_cache.json")
@@ -421,6 +499,10 @@ def render():
     banners_path = os.path.join(HERE, "data", "banners.json")
     if os.path.exists(banners_path):
         banners = json.load(open(banners_path, encoding="utf-8"))
+    portraits = {}
+    portraits_path = os.path.join(HERE, "data", "char_portraits.json")
+    if os.path.exists(portraits_path):
+        portraits = json.load(open(portraits_path, encoding="utf-8"))
     payload = {
         "titles": DATA,
         "tierMeta": TIER_META,
@@ -429,6 +511,9 @@ def render():
         "sagaMeta": SAGA_META,
         "logos": logos,
         "banners": banners,
+        "characters": CHARACTERS,
+        "charMeta": CHAR_META,
+        "portraits": portraits,
         "allGloss": ALL_GLOSS,
         "updated": "2026-09-28",
     }
